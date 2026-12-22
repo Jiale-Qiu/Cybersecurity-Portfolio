@@ -1,15 +1,14 @@
 # The Vantara Leak — DFIR Investigation
 
-A self-directed digital forensics investigation into a simulated compromise of a fictional company -- Vantara Financial Group, based on TryHackMe's "The Vantara Leak" room.
+A digital forensics investigation into a simulated compromise of a fictional company (Vantara Financial Group) from TryHackMe's "The Vantara Leak" room.
 
 ## Approach
 
-Unlike a typical guided CTF walkthrough, this investigation was conducted **without referencing the room's built-in questions**. Starting from a raw KAPE triage of the compromised endpoint (`VFG-CTR-W019`), the goal was to build a complete incident timeline from scratch: forming hypotheses, testing them against available artifacts, and revising them as evidence came in, rather than following a pre-defined question path.
+Unlike a typical guided CTF walkthrough, this investigation was conducted without using the room's built in questions. Starting from a raw KAPE triage, the goal was to build a complete incident timeline from scratch without following a pre-defined question path: forming hypotheses, testing them against available artifacts, and revising them as evidence was uncovered.
 
-## Scope
+## Evidence
 
-- **In scope:** Single endpoint (`VFG-CTR-W019`), KAPE-collected artifacts (Windows event logs, NTFS/MFT metadata, registry hives, Prefetch, PowerShell console history)
-- **Out of scope:** Rest of the Vantara Financial Group network
+- Single endpoint (`VFG-CTR-W019`), KAPE-collected artifacts (Windows event logs, NTFS/MFT metadata, registry hives, Prefetch, PowerShell console history)
 - **Limitations:** Compromised user's `NTUSER.DAT` was missing from the triage; no browser, email, or network capture artifacts were available
 
 ## Summary of Findings
@@ -30,6 +29,4 @@ https://docs.google.com/document/d/1Lzx70mom2cZdvwT1mzPws1-OPwfbkCrnpnG5TmaEars/
 https://docs.google.com/spreadsheets/d/1lXCx9vvBQaPycv8Q_Qt2IPNul-2shAJdiJyBw84gj10/edit?usp=sharing - Investigator's Constructed Timeline
 
 ## Disclaimer
-
 1. This is a fictional scenario from a TryHackMe training room. All entities, company names, and data referenced are simulated and used for educational purposes only.
-2. This README was written by Claude and manually verified. The PDF report is still fully my work with little AI influence.
