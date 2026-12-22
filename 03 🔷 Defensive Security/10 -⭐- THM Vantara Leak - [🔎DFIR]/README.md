@@ -9,7 +9,7 @@ Unlike a typical guided CTF walkthrough, this investigation was conducted withou
 ## Evidence
 
 - Single endpoint (`VFG-CTR-W019`), KAPE-collected artifacts (Windows event logs, NTFS/MFT metadata, registry hives, Prefetch, PowerShell console history)
-- **Limitations:** Compromised user's `NTUSER.DAT` was missing from the triage; no browser, email, or network capture artifacts were available
+- **Limitations:** The compromised user's `NTUSER.DAT` was missing from the triage. No browser, email, or network capture artifacts were available
 
 ## Summary of Findings
 
@@ -17,7 +17,7 @@ An attacker dropped a malicious payload (`VPNSetup_v2.1.exe`) onto the endpoint 
 
 ## Notable Detail: Anti-Forensic Clock Manipulation
 
-Partway through the investigation, the timeline stopped lining up: Prefetch showed the first-stage payload executing *before* the MFT's creation timestamp for the second-stage payload. Rather than write this off as a bad artifact, I cross-referenced Windows Time Service operational logs, which track **tick count** (milliseconds since boot) alongside wall-clock time. Tick count is far harder to spoof than a system timestamp. That comparison revealed the system clock had been rolled back roughly 12 minutes at some point during the attack, an anti-forensic detail that would have gone unnoticed if timestamps had been taken at face value.
+Partway through the investigation, there was a timeline discrepancy where Prefetch artifacts showed the first-stage payload executing *before* the MFT's creation timestamp for the second-stage payload. Investigating further, I cross-referenced Windows Time Service operational logs, tracking **tick count** (milliseconds since boot) alongside wall-clock time. Tick count is far harder to spoof than a system timestamp. That comparison revealed the system clock had been rolled back roughly 12 minutes at some point during the attack, an anti-forensic detail that would have gone unnoticed if timestamps had been taken at face value.
 
 ## Contents
 
