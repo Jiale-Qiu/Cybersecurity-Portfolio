@@ -40,7 +40,7 @@ Outside of Cybersecurity, I enjoy watching F1, sim racing, and playing Warframe.
   <img src="misc (ignore)/images/02_heading_1_featured_work.png" alt="Featured Work" width="100%">
 </a>
 
-<a href="03 🔷 Defensive Security/10 -⭐- THM Vantara Leak - [🔎DFIR]">
+<a href="20 🔷 Defensive Security/10 - ⭐ THM Vantara Leak [🔎 DFIR]">
   <img src="misc (ignore)/images/03_heading_2_vantara_leak.png" alt="Vantara Leak" width="85%">
 </a>
 
@@ -52,10 +52,10 @@ Throughout the investigation, I also uncovered a moment where the clock moved ba
 
 The [**full PDF report**][vleak report] can be found in the Vantara Leak folder.
 
-[vleak folder]: <03 🔷 Defensive Security/10 -⭐- THM Vantara Leak - [🔎DFIR]>
-[vleak report]: <03 🔷 Defensive Security/10 -⭐- THM Vantara Leak - [🔎DFIR]/vantara-leak.pdf>
+[vleak folder]: <20 🔷 Defensive Security/10 - ⭐ THM Vantara Leak [🔎 DFIR]>
+[vleak report]: <20 🔷 Defensive Security/10 - ⭐ THM Vantara Leak [🔎 DFIR]/vantara-leak.pdf>
 
-<a href="01 🖥️ Homelab">
+<a href="10 🖥️ Homelab">
   <img src="misc (ignore)/images/03_heading_2_homelab.png" alt="Homelab" width="85%">
 </a>
 
@@ -63,9 +63,9 @@ My homelab, powered by both physical hardware and virtual machines. Using OPNsen
 
 The homelab runs an intentionally vulnerable web server, where the bulk of operations resides. I run simulated attacks against it and use the Elastic Stack and SIEM to monitor and improve visibility on it. Notably, my most recent entry includes the simulation of six different MITRE ATT&CK techniques against the web server and what I did to remediate gaps in visibility. You can [view the entry **here**][entry6]
 
-[entry6]: <01 🖥️ Homelab/06 - Improving Endpoint Visibility.md>
+[entry6]: <10 🖥️ Homelab/06 - Improving Endpoint Visibility.md>
 
-<a href="03 🔷 Defensive Security/20 - National Cyber League">
+<a href="20 🔷 Defensive Security/20 - National Cyber League">
   <img src="misc (ignore)/images/03_heading_2_ncl.png" alt="National Cyber League" width="85%">
 </a>
 
@@ -75,7 +75,7 @@ Placed **305th out of 7,010 players (96th percentile)** in the NCL Spring 2026 I
 
 You can view the [report of my 2026 Spring performance **here**][spring-2026-report] and [verify my scorecard **here**](https://cyberskyline.com/report/3FFUPF7Q2XJ1).
 
-[spring-2026-report]: <03 🔷 Defensive Security/20 - National Cyber League/NCL Spring 2026 Individual Game Scouting Report - Jiale Qiu - Cyber Skyline Report.pdf>
+[spring-2026-report]: <20 🔷 Defensive Security/20 - National Cyber League/01 - NCL Spring 2026 Scouting Report.pdf>
 
 <a href="./">
   <img src="misc (ignore)/images/03_glitch_divider_v5_1@2x.png" alt="divider" width="100%">
@@ -85,7 +85,7 @@ You can view the [report of my 2026 Spring performance **here**][spring-2026-rep
   <img src="misc (ignore)/images/02_heading_1_miscwork.png" alt="misc. work" width="100%">
 </a>
 
-<a href="03 🔷 Defensive Security/30 - Digital Forensics Investigations">
+<a href="20 🔷 Defensive Security/30 - Digital Forensics Investigations">
   <img src="misc (ignore)/images/03_heading_2_dfirinvestigations.png" alt="dfir investigations" width="85%">
 </a>
 
