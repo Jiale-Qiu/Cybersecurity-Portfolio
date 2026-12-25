@@ -18,8 +18,8 @@ Full detail is in the attached report.
 
 - [`vantara-leak.pdf`](vantara-leak.pdf): Full investigation report
 - [`vantara-leak.jpg`](vantara-leak.jpg): PDF report as an image (if the link doesn't work)
-- [Investigator's Working Notes](https://docs.google.com/document/d/1Lzx70mom2cZdvwT1mzPws1-OPwfbkCrnpnG5TmaEars/edit?usp=sharing)
-- [Investigator's Working Timeline](https://docs.google.com/spreadsheets/d/1lXCx9vvBQaPycv8Q_Qt2IPNul-2shAJdiJyBw84gj10/edit?usp=sharing)
+- [`working-notes.pdf`](working-notes.pdf): Investigator's working notes (full log with screenshots)
+- [`working-timeline.md`](working-timeline.md): Investigator's working timeline (also available as [`working-timeline.csv`](working-timeline.csv))
 
 ## Disclaimer
 
