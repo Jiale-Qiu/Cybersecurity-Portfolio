@@ -2,4 +2,4 @@
 
 ## Mapping Assets and Components
 
-https://docs.google.com/drawings/d/1HBx4bdqzHMWNvhlToAwSS3O4D5c1fzi6WDh45LIIOo8/edit
+![DFIR Harness Threat Model](Images/01/threat-model.jpg)
