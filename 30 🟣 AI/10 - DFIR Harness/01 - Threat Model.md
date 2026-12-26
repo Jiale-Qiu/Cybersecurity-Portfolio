@@ -3,5 +3,4 @@
 ## Mapping Assets and Components
 
 ![DFIR Harness Threat Model](Images/01/threat-model.jpg)
-
-*Click to Expand*
+[*Click Image to Expand*](Images/01/threat-model.jpg)
