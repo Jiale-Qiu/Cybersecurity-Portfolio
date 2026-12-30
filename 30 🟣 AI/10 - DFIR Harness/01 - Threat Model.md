@@ -53,7 +53,7 @@ Now with a diagram, I can start identifying potential threats. Taking inspiratio
 | T10 | Tampering | An attacker modifies DuckDB's mounted CSV files via the R/W or code execution tools (most direct being `run_terminal`), compromising the integrity of forensic data the agent has access to. This can lead to false and incorrect conclusions. | Medium | High |
 | T11 | Tampering; Information Disclosure | An attacker operating the LLM API can host a poisoned model with malicious intent. An attacker may also record inputs and outputs, allowing an evasive form of exfiltration. Note that this row is only considering a malicious actor behind the API—not a benign provider.  | Low | High |
 | T12 | Info Disclosure; Tampering; Elevation | Via the agent's `run_terminal` tool, an attacker downloads malicious files or exfiltrates sensitive data. | Medium | High |
-| T13 | Denial of Service | Reasoning breakdowns or attacker influence can cause an agent to endlessly deliver tool calls and drive up compute price. | Low | Medium |
+| T13 | Denial of Service | Reasoning breakdowns or attacker influence can cause an agent to endlessly deliver tool calls and drive up compute costs. | Low | Medium |
 
 >*Note: Impact potential is categorized as high if there is an immediate path to one of the following:*
 >- *Exfiltration of DFIR data*
@@ -64,7 +64,7 @@ Now with a diagram, I can start identifying potential threats. Taking inspiratio
 Noting the impact level of each threat is important—every single threat on the table except T13 fulfills the requirement for high impact, highlighting the architectural flaws of the harness. Instead of isolating tools inside a separate container or VM, it bundles everything into the same virtual machine, increasing the blast radius of a compromise and increasing the impact of vulnerabilities.
 
 ## Controls
-In real systems, protections are typically put in place to mitigate threats. I can identify gaps in security by creating a controls table, and mapping the intersection between threats and controls.
+In real systems, protections are typically put in place to mitigate threats. I can identify gaps in security by creating a controls table and mapping the intersection between threats and controls.
 
 | **Tag** | **Control** | **Mitigates** | **Type** | **Main Limitation** |
 | --- | --- | --- | --- | --- |
@@ -72,8 +72,8 @@ In real systems, protections are typically put in place to mitigate threats. I c
 | C2 | Hashes evidence files and detects changes after a `run_terminal` tool call by comparing differences in file sizes and modification timestamps | Mitigates evidence tampering | Detective | Does not apply to parsed evidence; does not re-hash files continuously |
 | C3 | Higher-risk actions are passed to the analyst for verification, with the raw tool request | Mitigates malicious and unintended actions from the agent | Preventative | High risk of approval fatigue; especially with a default (Y) for many approval prompts |
 | C4 | A regex filter is used to sanitize dangerous DuckDB queries | Mitigates evidence tampering, unintended code execution, and out-of-scope file reads | Preventative | Sanitization can be bypassed with a well-crafted query; Does not enforce read-only on the engine level|
-| C5 | File-access tool calls are sanitized against path traversal using `pathlib.Path.resolve()` and `.is_relative_to()` | Mitigates privilege escalation from going out-of-scope | Preventative | Not applied to `query_duckdb` and `run_terminal` |
-| C6 | The agent has a maximum amount of tool rounds, and is stopped after exhausting all rounds | Mitigates infinite loops and runaway agents | Preventative | Caps rounds, but not tool calls—the agent can run an arbitrary amount of tools in one round |
+| C5 | File-access tool calls are sanitized against path traversal using `pathlib.Path.resolve()` and `.is_relative_to()` | Mitigates privilege escalation from going out of scope | Preventative | Not applied to `query_duckdb` and `run_terminal` |
+| C6 | The agent has a maximum number of tool rounds, and is stopped after exhausting all rounds | Mitigates infinite loops and runaway agents | Preventative | Caps rounds, but not tool calls—the agent can run an arbitrary number of tools in one round |
 
 ## Matrix Intersections
 
@@ -107,4 +107,4 @@ What's particularly interesting about this table is that `M` (Mitigates) does no
 
 This entire threat modeling process allowed me to understand the security gaps and oversights in my DFIR harness, but it also let me realize the importance of shift-left security. Although I've read and knew that security was important to keep in mind, this project really put it into perspective. Threat modeling showed me the architectural flaws of the harness—flaws that I would've caught if I had drawn a threat model earlier. I thought that simply keeping security in mind as the harness was built would be enough, but that mistake left me with an insecure harness that needed a full rewrite. Shift-left security isn't just something to be kept in the back of one's head—it's a process that needs dedicated time and thought, and should happen before a single line of code is written.
 
-Next, I'll test how these threats I've mapped play out in practice
+Next, I'll test how these threats I've mapped play out in practice.
