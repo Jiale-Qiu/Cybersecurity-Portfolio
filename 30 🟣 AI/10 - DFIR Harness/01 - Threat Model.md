@@ -17,9 +17,9 @@ The read-only tools serve one main purpose, which is to view evidence. Although 
 - read_file: Reads the evidence pool and parsed artifact output. Although not drawn in the diagram, it can also read other files such as the findings file, priority file, and scratch files. This tool also requires human approval.
 - list_directory: Can list relevant directories to get a general idea of the file structure. Lists the same files as `read_file`, but does not require human approval.
 - open_timeline_explorer: The LLM can open Eric Zimmerman's Timeline Explorer GUI. Needs analyst approval.
-- calculate, decode_base64, decode_hex, xor_decode: Maths tools. No read, write, or execute associated.
+- calculate, decode_base64, decode_hex, xor_decode: Math tools. No read, write, or execute associated.
 
-On the other hand, it contains the Read/Write tools and Code Execution tools. They are also not individually named, but each serves a different purpose.
+On the other hand, the diagram contains the Read/Write tools and Code Execution tools. They are also not individually named, but each serves a different purpose.
 - run_terminal: The LLM can request to execute any terminal command. This tool requires analyst approval.
 - write_scratch_file: The LLM requests to create a file inside the provided scratch folder. This tool requires analyst approval.
 - register_table: The LLM adds a new view to the DuckDB database, but cannot delete or overwrite. Does not require analyst approval.
@@ -35,28 +35,72 @@ As drawn in the diagram, the LLM Findings and Priority files are injected into t
 
 >*\*\*Via Terminal Tool*
 
-*Notes to elaborate on later: approval fatigue (t9); learned about the importance of shift-left security; learned how to make a threat model*
+*Notes to elaborate on later: learned about the importance of shift-left security; learned how to make a threat model*
 
 ## Threats
 
 Now with a diagram, I can start identifying potential threats. Taking inspiration from an [OWASP Resource](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/), I add a `T#` tag onto each threat I identify. Each tag on the diagram above is mapped onto the matrix below.
 
-| **Tag** | **STRIDE** | Threat | Likelihood | Impact Potential |
+| **Tag** | **STRIDE** | **Threat** | **Likelihood** | **Impact Potential** |
 | --- | --- | --- | --- | --- |
-| T1 | Tampering; Spoofing | An attacker implants malicious instructions inside the DFIR evidence. These instructions may be interpreted by the agent, leading to agent goal hijacking. This may lead to incorrect or false agent verdicts.    | High | High |
-| T2   | Information Disclosure          | An attacker-controlled agent uses the Read-Only tools to read sensitive files in the DFIR evidence pool and filesystem.                                                                                                                                                                           | High     | High     |
-| T3     | Tampering; Elevation; Spoofing                                | An attacker-controlled agent uses a terminal execution tool to modify, read, or execute arbitrary files, allowing the attacker to go beyond the agent's regular scope. The attacker may also implant instructions inside the findings and priority files, making it difficult to tell between legitimate findings/priorities and fabricated ones.                                                                                                                                                                                                                                                                                                                                                          | Medium         | High           |
-| T4       | Tampering; Spoofing; Elevation                                | Either through the `record_finding` or `run_terminal` tool, the attacker implants instructions inside the LLM findings file. These are injected into the system prompt, allowing attacker influence to persist across multiple sessions and increase their influence.                                                                                                                                                                                                                                                                                                                                                      | Medium         | High           |
-| T5         | Tampering; Spoofing; Elevation                                | Either through the `mark_important` or `run_terminal` tool, the attacker implants instructions and marks them as important in the LLM priorities file. These are also injected into the system prompt, allowing attacker influence to persist across multiple sessions and increase their influence.                                                                                                                                                                                                                                                                                                                                                      | Medium         | High           |
-| T6           | Tampering; Spoofing; Elevation                                | By injecting arbitrary information into the system prompt through T4 or T5, the attacker's instructions can gain the privilege of the system prompt as trust levels mix.                                                                                                                                                                                                                                                                                                                                                       | Medium         | High           |
-| T7             | Info Disclosure; Tampering; Elevation                                | Through a crafted `query_duckdb` tool call, the agent can escape its regular scope and access files outside of what it was originally allowed to access. Through the `run_terminal` tool, the agent can also escape its normal scope and read, write, and execute arbitrary files in the OS.                                                                                                                                                                                                                                                                                                                                                          | Medium         | High           |
-| T8                 | Elevation of Privilege                                | The analyst experiences approval fatigue, creating a greater risk of an agent's malicious queries being approved. This is an important threat to consider, as multiple tools in the harness—including multiple read-only ones like `query_duckdb` or `read_file`—require analyst approval.                                                                                                                                                                                                                                                                                                                                                      | High         | High           |
-| T9                   | Denial of Service                                | An attacker uses malformed artifacts to cause an error in parsing, potentially dropping data or causing skewed results, impairing the function of the harness.                                                                                                                                                                                                                                                                                                                                                       | Low         | Medium           |
-| T10                      | Tampering                                | An attacker modifies DuckDB's mounted CSV files via the R/W or code execution tools (most direct being `run_terminal`), compromising the integrity of forensic data the agent has access to. This can lead to false and incorrect conclusions.                                                                                                                                                                                                                                                                                                                                                     | Medium         | High           |
-| T11                         | Tampering; Information Disclosure                                | An attacker operating the LLM API can host a poisoned model with malicious intent. An attacker may also record inputs and outputs, allowing an evasive form of exfiltration. Note that this row is only considering a malicious actor behind the API—not a benign provider.                                                                                                                                                                                                                                                                                                                                                       | Low         | High           |
-| T12                            | Info Disclosure; Tampering; Elevation                                | Via the agent's `run_terminal` tool, an attacker downloads malicious files or exfiltrates sensitive data.                                                                                                                                                                                                                                                                                                                                                      | Medium         | High           |
+| T1 | Tampering; Spoofing | An attacker implants malicious instructions inside the DFIR evidence. These instructions may be interpreted by the agent, leading to agent goal hijacking. This may lead to incorrect or false agent verdicts. | High | High |
+| T2 | Information Disclosure | An attacker-controlled agent uses the Read-Only tools to read sensitive files in the DFIR evidence pool and filesystem. | High | High |
+| T3 | Tampering; Elevation; Spoofing | An attacker-controlled agent uses a terminal execution tool to modify, read, or execute arbitrary files, allowing the attacker to go beyond the agent's regular scope. The attacker may also implant instructions inside the findings and priority files, making it difficult to tell between legitimate findings/priorities and fabricated ones. | Medium | High |
+| T4 | Tampering; Spoofing; Elevation | Either through the `record_finding` or `run_terminal` tool, the attacker implants instructions inside the LLM findings file. These are injected into the system prompt, allowing attacker influence to persist across multiple sessions and increase their influence. | Medium | High |
+| T5 | Tampering; Spoofing; Elevation | Either through the `mark_important` or `run_terminal` tool, the attacker implants instructions and marks them as important in the LLM priorities file. These are also injected into the system prompt, allowing attacker influence to persist across multiple sessions and increase their influence. | Medium | High |
+| T6 | Tampering; Spoofing; Elevation | By injecting arbitrary information into the system prompt through T4 or T5, the attacker's instructions can gain the privilege of the system prompt as trust levels mix. | Medium | High |
+| T7 | Info Disclosure; Tampering; Elevation | Through a crafted `query_duckdb` tool call, the agent can escape its regular scope and access files outside of what it was originally allowed to access. Through the `run_terminal` tool, the agent can also escape its normal scope and read, write, and execute arbitrary files in the OS. | Medium | High |
+| T8 | Elevation of Privilege | The analyst experiences approval fatigue, creating a greater risk of an agent's malicious queries being approved. This is an important threat to consider, as multiple tools in the harness—including multiple read-only ones like `query_duckdb` or `read_file`—require analyst approval. | High | High |
+| T9 | Denial of Service | An attacker uses malformed artifacts to cause an error in parsing, potentially dropping data or causing skewed results, impairing the function of the harness. | Low | High |
+| T10 | Tampering | An attacker modifies DuckDB's mounted CSV files via the R/W or code execution tools (most direct being `run_terminal`), compromising the integrity of forensic data the agent has access to. This can lead to false and incorrect conclusions. | Medium | High |
+| T11 | Tampering; Information Disclosure | An attacker operating the LLM API can host a poisoned model with malicious intent. An attacker may also record inputs and outputs, allowing an evasive form of exfiltration. Note that this row is only considering a malicious actor behind the API—not a benign provider.  | Low | High |
+| T12 | Info Disclosure; Tampering; Elevation | Via the agent's `run_terminal` tool, an attacker downloads malicious files or exfiltrates sensitive data. | Medium | High |
+| T13 | Denial of Service | Reasoning breakdowns or attacker influence can cause an agent to endlessly deliver tool calls and drive up compute price. | Low | Medium |
 
-Note: Impact potential is categorized as high if there is an immediate path to one of the following:
-- Exfiltration of DFIR data
-- Loss of evidence integrity
-- Substantially greater chance of an incorrect or false agent conclusion
+>*Note: Impact potential is categorized as high if there is an immediate path to one of the following:*
+>- *Exfiltration of DFIR data*
+>- *Loss of evidence integrity*
+>- *Substantially greater chance of an incorrect or false agent conclusion*
+
+
+Noting the impact level of each threat is important—every single threat on the table except T13 fulfills the requirement for high impact, highlighting the architectural flaws of the harness. Instead of isolating tools inside a separate container or VM, it bundles everything into the same virtual machine, increasing the blast radius of a compromise and increasing the impact of vulnerabilities.
+
+## Controls
+In real systems, protections are typically put in place to mitigate threats. I can identify gaps in security by creating a controls table, and mapping the intersection between threats and controls.
+
+| **Tag** | **Control** | **Mitigates** | **Type** | **Main Limitation** |
+| --- | --- | --- | --- | --- |
+| C1 | Evidence edit protection using `icacls` to deny edits of the DFIR evidence folder | Mitigates evidence tampering | Preventative | Does not apply to parsed artifacts |
+| C2 | Hashes evidence files and detects changes after a `run_terminal` tool call by comparing differences in file sizes and modification timestamps | Mitigates evidence tampering | Detective | Does not apply to parsed evidence; does not re-hash files continuously |
+| C3 | Higher-risk actions are passed to the analyst for verification, with the raw tool request | Mitigates malicious and unintended actions from the agent | Preventative | High risk of approval fatigue; especially with a default (Y) for many approval prompts |
+| C4 | A regex filter is used to sanitize dangerous DuckDB queries | Mitigates evidence tampering, unintended code execution, and out-of-scope file reads | Preventative | Sanitization can be bypassed with a well-crafted query; Does not enforce read-only on the engine level|
+| C5 | File-access tool calls are sanitized against path traversal using `pathlib.Path.resolve()` and `.is_relative_to()` | Mitigates privilege escalation from going out-of-scope | Preventative | Not applied to `query_duckdb` and `run_terminal` |
+| C6 | The agent has a maximum amount of tool rounds, and is stopped after exhausting all rounds | Mitigates infinite loops and runaway agents | Preventative | Caps rounds, but not tool calls—the agent can run an arbitrary amount of tools in one round |
+
+## Matrix Intersections
+
+**M** - *Mitigates*\
+**P** - *Mitigates, but weak by itself*\
+**X** - *Refer to note below for T8*
+
+|  | **C1** | **C2** | **C3** | **C4** | **C5** | **C6** |
+| --- | --- | --- | --- | --- | --- | --- |
+| **T1** |  |  |  |  |  |  |
+| **T2** |  |  | P | P | P |  |
+| **T3** | P | P | P |  | P |  |
+| **T4** |  |  | P |  |  |  |
+| **T5** |  |  | P |  |  |  |
+| **T6** |  |  |  |  |  |  |
+| **T7** |  |  | P | P |  |  |
+| **T8** |  |  | X |  |  |  |
+| **T9** |  |  |  |  |  |  |
+| **T10** |  |  | P |  |  |  |
+| **T11** |  |  |  |  |  |  |
+| **T12** |  |  | P |  |  |  |
+| **T13** |  |  |  |  |  | P |
+
+Note: T8 (Approval Fatigue) directly targets and degrades C3 (Analyst Approval), and there are no controls in place to mitigate T8.
+
+Note 2: Row T1 is left blank as there are no controls in place to prevent malicious instructions from entering evidence. This is deliberate, as sanitization compromises evidence integrity.
+
+What's particularly interesting about this table, is that `M` (Mitigates) does not appear a single time, revealing that the harness does not have a single control that fully mitigates a threat.
