@@ -35,8 +35,6 @@ As drawn in the diagram, the LLM Findings and Priority files are injected into t
 
 >*\*\*Via Terminal Tool*
 
-*Notes to elaborate on later: learned about the importance of shift-left security; learned how to make a threat model*
-
 ## Threats
 
 Now with a diagram, I can start identifying potential threats. Taking inspiration from an [OWASP Resource](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/), I add a `T#` tag onto each threat I identify. Each tag on the diagram above is mapped onto the matrix below.
@@ -94,7 +92,7 @@ In real systems, protections are typically put in place to mitigate threats. I c
 | **T7** |  |  | P | P |  |  |
 | **T8** |  |  | X |  |  |  |
 | **T9** |  |  |  |  |  |  |
-| **T10** |  |  | P |  |  |  |
+| **T10** |  |  | P | P |  |  |
 | **T11** |  |  |  |  |  |  |
 | **T12** |  |  | P |  |  |  |
 | **T13** |  |  |  |  |  | P |
@@ -103,4 +101,10 @@ Note: T8 (Approval Fatigue) directly targets and degrades C3 (Analyst Approval),
 
 Note 2: Row T1 is left blank as there are no controls in place to prevent malicious instructions from entering evidence. This is deliberate, as sanitization compromises evidence integrity.
 
-What's particularly interesting about this table, is that `M` (Mitigates) does not appear a single time, revealing that the harness does not have a single control that fully mitigates a threat.
+What's particularly interesting about this table is that `M` (Mitigates) does not appear a single time, revealing that the harness does not have a single control that fully mitigates a threat.
+
+## Conclusion
+
+This entire threat modeling process allowed me to understand the security gaps and oversights in my DFIR harness, but it also let me realize the importance of shift-left security. Although I've read and knew that security was important to keep in mind, this project really put it into perspective. Threat modeling showed me the architectural flaws of the harness—flaws that I would've caught if I had drawn a threat model earlier. I thought that simply keeping security in mind as the harness was built would be enough, but that mistake left me with an insecure harness that needed a full rewrite. Shift-left security isn't just something to be kept in the back of one's head—it's a process that needs dedicated time and thought, and should happen before a single line of code is written.
+
+Next, I'll test how these threats I've mapped play out in practice
