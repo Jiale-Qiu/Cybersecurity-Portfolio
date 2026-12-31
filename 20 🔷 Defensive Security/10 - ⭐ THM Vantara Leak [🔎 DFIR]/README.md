@@ -23,4 +23,4 @@ Full detail is in the attached report.
 
 ## Disclaimer
 
-This is a fictional scenario from a TryHackMe training room. All entities, company names, and data referenced are simulated and used for educational purposes only.
+This is a fictional scenario from a TryHackMe room. All entities are simulated and any connection to a real world event is purely coincidence.
